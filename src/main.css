@@ -1,0 +1,120 @@
+/*
+  Tailwind v4 + Vuetify 3, no reset conflicts:
+  - Vuetify sits in a lower layer than Tailwind utilities, so utilities always win.
+  - Tailwind's preflight is NOT imported; a tiny reset is in @layer base below.
+*/
+@layer theme, base, vuetify, components, utilities;
+
+@import 'vuetify/styles' layer(vuetify);
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+/* ---------- Design tokens (change the look here) ---------- */
+:root {
+  --lp-bg: #fbfbfd;
+  --lp-text: #1d1d1f;
+  --lp-text-2: #6e6e73;
+  --lp-line: rgba(0, 0, 0, 0.08);
+  --lp-blue: #0071e3;
+  --lp-indigo: #5e5ce6;
+  --lp-violet: #bf5ac2;
+  --lp-green: #34c759;
+  --lp-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* SF Pro on Apple devices, Inter everywhere else */
+  --lp-font: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', 'Inter', 'Helvetica Neue', Arial, sans-serif;
+}
+
+@layer base {
+  h1, h2, h3, h4, p, ul, dl, dd, figure { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; background: none; border: 0; padding: 0; }
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--lp-font);
+  font-optical-sizing: auto;
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: -0.011em;
+  color: var(--lp-text-2);
+  background: var(--lp-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--lp-font);
+  color: var(--lp-text);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.08;
+}
+h3, h4 { letter-spacing: -0.02em; line-height: 1.25; font-weight: 600; }
+
+/* Force our font onto Vuetify widgets (they default to Roboto) */
+.v-application,
+.v-application :where(button, input, textarea, .v-btn, .v-list-item, .v-list-item-title, .v-expansion-panel-title) {
+  font-family: var(--lp-font) !important;
+}
+.v-application { background: transparent !important; color: var(--lp-text-2); }
+.v-btn { text-transform: none; letter-spacing: -0.01em; font-weight: 500; font-size: 1rem; }
+
+/* ---------- Reusable pieces ---------- */
+.lp-gradient-text {
+  background: linear-gradient(90deg, #0071e3 0%, #5e5ce6 50%, #bf5ac2 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.lp-grad-brand { background: linear-gradient(135deg, #0a84ff, #5e5ce6); }
+.lp-grad-warm { background: linear-gradient(135deg, #ff9f0a, #ff375f); }
+.lp-grad-green { background: linear-gradient(135deg, #30d158, #0a9d6e); }
+.lp-grad-hubspot { background: linear-gradient(135deg, #ff8a65, #ff5c35); }
+
+.lp-eyebrow { display: inline-block; font-size: 0.875rem; font-weight: 600; letter-spacing: 0; color: var(--lp-blue); }
+
+.lp-glass {
+  background: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: saturate(180%) blur(24px);
+  backdrop-filter: saturate(180%) blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.lp-card {
+  background: #fff;
+  border: 1px solid var(--lp-line);
+  border-radius: 28px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 30px -12px rgba(0, 0, 0, 0.08);
+  transition: transform 400ms var(--lp-ease), box-shadow 400ms var(--lp-ease);
+}
+.lp-card-hover:hover { transform: translateY(-4px); box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 24px 50px -16px rgba(0, 0, 0, 0.16); }
+
+/* Scroll reveal (see src/directives/reveal.js) */
+.lp-reveal { opacity: 0; transform: translateY(28px); transition: opacity 900ms var(--lp-ease), transform 900ms var(--lp-ease); }
+.lp-reveal.lp-in { opacity: 1; transform: none; }
+
+.lp-pop { animation: lp-pop 450ms var(--lp-ease) both; }
+@keyframes lp-pop { from { opacity: 0; transform: translateY(10px) scale(0.98); } to { opacity: 1; transform: none; } }
+
+.lp-float { animation: lp-float 7s ease-in-out infinite; }
+@keyframes lp-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-12px); } }
+
+.lp-drift { animation: lp-drift 18s ease-in-out infinite alternate; }
+@keyframes lp-drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(40px, 30px) scale(1.12); } }
+
+/* typing dots */
+.lp-dots { display: inline-flex; gap: 4px; align-items: center; }
+.lp-dots span { width: 6px; height: 6px; border-radius: 50%; background: #a1a1a6; animation: lp-bounce 1s infinite ease-in-out; }
+.lp-dots span:nth-child(2) { animation-delay: 0.15s; }
+.lp-dots span:nth-child(3) { animation-delay: 0.3s; }
+@keyframes lp-bounce { 0%, 80%, 100% { transform: translateY(0); opacity: 0.5; } 40% { transform: translateY(-4px); opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+}
